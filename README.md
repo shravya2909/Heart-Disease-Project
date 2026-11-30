@@ -49,7 +49,20 @@ Run the tests with `python -m pytest tests`. They use a small made-up table with
 
 ## Results
 
-**The results of the new evaluation have not been added yet.** They come from running the command above on the real data file.
+Repeated stratified 5-fold cross-validation, 10 repeats (50 train/test splits) on the 303-patient UCI Cleveland data, mean and standard deviation across splits. All preprocessing happens inside each fold.
+
+| Model | Accuracy | ROC AUC | Sensitivity | Precision |
+|---|---|---|---|---|
+| Logistic regression | 0.838 ± 0.040 | 0.910 ± 0.032 | 0.785 | 0.853 |
+| Random forest | 0.819 ± 0.051 | 0.904 ± 0.035 | 0.774 | 0.826 |
+| Support vector machine | 0.834 ± 0.039 | 0.899 ± 0.034 | 0.776 | 0.854 |
+| XGBoost | 0.813 ± 0.043 | 0.886 ± 0.034 | 0.769 | 0.818 |
+
+![Model comparison](docs/model_comparison.png)
+
+**What this says:** the models are close. Logistic regression comes out nominally ahead, but its lead over the SVM and random forest is smaller than the split-to-split spread, so no model is clearly best. The earlier claim of about 90% accuracy came from one lucky split: across 20 different 80/20 splits, single-split accuracy ranged from 0.70 to 0.92 depending on the model and seed (`docs/single_split_spread.csv`). A realistic expectation on this dataset is about 0.82 to 0.84 accuracy, with roughly one in five patients with heart disease missed. This is a small teaching dataset, not a clinical tool.
+
+![Feature importance](docs/feature_importance.png)
 
 For reference, the first version of this project (kept in `notebooks/original_analysis.ipynb`) trained each model once on a single 80/20 split, which left 60 patients for testing:
 
